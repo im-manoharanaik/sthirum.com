@@ -1,0 +1,1079 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}STHIRUM | Warehouse Management{% endblock %}</title>
+
+    <link rel="icon" href="{% static 'images/sthirum-logo.png' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #0b2d49;
+            --navy-dark: #071f35;
+            --navy-light: #163e5d;
+            --orange: #f15a0a;
+            --orange-dark: #d94d06;
+            --pale: #fff1e9;
+            --bg: #f4f7fa;
+            --ink: #24394b;
+            --muted: #788896;
+            --line: #e5ebf0;
+            --green: #168653;
+            --red: #dc3545;
+            --white: #ffffff;
+            --sidebar-width: 258px;
+            --shadow: 0 5px 20px rgba(11,45,73,.06);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 14px/1.55 'Inter', 'Segoe UI', Arial, sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* =====================================
+           MAIN LAYOUT
+        ===================================== */
+
+        .portal-layout {
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: var(--sidebar-width);
+            background: var(--navy);
+            color: #dce7ef;
+            padding: 18px 13px 25px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            z-index: 1001;
+            transition: transform .25s ease;
+            scrollbar-width: thin;
+            scrollbar-color: #6a8498 var(--navy);
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #54728a;
+            border-radius: 10px;
+        }
+
+        .sidebar-logo {
+            height: 64px;
+            background: var(--white);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 3px 22px;
+            padding: 7px;
+        }
+
+        .sidebar-logo img {
+            max-width: 190px;
+            max-height: 50px;
+            object-fit: contain;
+        }
+
+        .side-label {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: #93adbf;
+            font-weight: 800;
+            margin: 23px 12px 9px;
+        }
+
+        .side-link {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin: 3px 0;
+            color: #dce7ef;
+            font-size: 12.5px;
+            font-weight: 500;
+            transition: background .2s, color .2s;
+            min-height: 39px;
+        }
+
+        .side-link:hover {
+            background: var(--navy-light);
+            color: #fff;
+        }
+
+        .side-link.active {
+            background: var(--orange);
+            color: #fff;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(241,90,10,.2);
+        }
+
+        .menu-icon {
+            width: 19px;
+            min-width: 19px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background: rgba(255,255,255,.10);
+            margin: 16px 7px;
+        }
+
+        /* Logout */
+
+        .logout-form {
+            margin: 3px 0;
+            padding: 0;
+        }
+
+        .logout-link {
+            width: 100%;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+        }
+
+        .logout-link:hover {
+            background: var(--red);
+            color: #fff;
+        }
+
+        /* =====================================
+           MAIN CONTENT
+        ===================================== */
+
+        .portal-main {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: margin-left .25s ease;
+        }
+
+        .portal-top {
+            min-height: 76px;
+            position: sticky;
+            top: 0;
+            z-index: 500;
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 28px;
+            gap: 20px;
+        }
+
+        .portal-top-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .portal-top h1 {
+            font-size: 19px;
+            color: var(--navy);
+            font-weight: 750;
+            margin: 2px 0 0;
+        }
+
+        .section-kicker {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            color: var(--orange);
+        }
+
+        .user-chip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 650;
+            color: var(--navy);
+        }
+
+        .user-avatar {
+            width: 39px;
+            height: 39px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--pale);
+            color: var(--orange);
+            font-weight: 800;
+            font-size: 15px;
+            border: 1px solid #ffe0cf;
+        }
+
+        .user-name {
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .user-online {
+            font-size: 10px;
+            color: var(--green);
+            font-weight: 600;
+        }
+
+        .portal-content {
+            width: 100%;
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 26px 28px;
+            flex: 1;
+        }
+
+        .portal-footer {
+            padding: 17px 28px;
+            background: #fff;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        /* =====================================
+           SIDEBAR TOGGLE / MOBILE
+        ===================================== */
+
+        .sidebar-toggle {
+            display: none;
+            border: 0;
+            border-radius: 8px;
+            background: var(--pale);
+            color: var(--navy);
+            padding: 8px 12px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .sidebar-overlay {
+            display: none;
+        }
+
+        /* =====================================
+           COMMON PAGE COMPONENTS
+        ===================================== */
+
+        .welcome-row,
+        .panel-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .welcome-row {
+            margin-bottom: 24px;
+        }
+
+        .welcome-row h2 {
+            margin: 0 0 5px;
+            color: var(--navy);
+            font-size: 22px;
+            font-weight: 750;
+        }
+
+        .welcome-row p,
+        .panel-heading p {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* Buttons */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            border: 0;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-orange {
+            background: var(--orange);
+            color: #fff;
+        }
+
+        .btn-orange:hover {
+            background: var(--orange-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: var(--navy);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--navy-dark);
+        }
+
+        .btn-light {
+            background: #eef3f7;
+            color: var(--navy);
+        }
+
+        .btn-light:hover {
+            background: #e0e9f0;
+        }
+
+        .btn-success {
+            background: var(--green);
+            color: #fff;
+        }
+
+        .btn-danger {
+            background: var(--red);
+            color: #fff;
+        }
+
+        /* Statistics */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 19px;
+            box-shadow: var(--shadow);
+            transition: transform .2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-card span,
+        .stat-card small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .stat-card strong {
+            display: block;
+            color: var(--navy);
+            font-size: 27px;
+            margin: 8px 0;
+            font-weight: 800;
+        }
+
+        .accent-stat {
+            border-top: 3px solid var(--orange);
+        }
+
+        /* Panels */
+
+        .table-panel,
+        .content-panel,
+        .form-panel {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            margin: 22px 0;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .panel-heading {
+            padding: 19px 22px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .panel-heading h3 {
+            font-size: 16px;
+            color: var(--navy);
+            margin: 3px 0;
+            font-weight: 750;
+        }
+
+        .panel-heading > a {
+            color: var(--orange);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* Tables */
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 680px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 13px 16px;
+            border-bottom: 1px solid #edf1f4;
+            font-size: 12px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #667786;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            white-space: nowrap;
+        }
+
+        tbody tr:hover {
+            background: #fafcfe;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--muted);
+            padding: 30px;
+        }
+
+        /* Status */
+
+        .status,
+        .badge {
+            display: inline-block;
+            border-radius: 30px;
+            padding: 4px 10px;
+            background: #edf3f7;
+            color: var(--navy);
+            font-size: 10px;
+            font-weight: 750;
+        }
+
+        .status-success {
+            background: #e8f7ef;
+            color: #167447;
+        }
+
+        .status-warning {
+            background: #fff5df;
+            color: #956200;
+        }
+
+        .status-danger {
+            background: #fff0f0;
+            color: #b42318;
+        }
+
+        /* Workflow cards */
+
+        .warehouse-workflow,
+        .billing-grid,
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .workflow-card,
+        .billing-card,
+        .module-card {
+            display: block;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 20px;
+            transition: .2s;
+        }
+
+        .workflow-card:hover,
+        .module-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--orange);
+            box-shadow: var(--shadow);
+        }
+
+        .workflow-icon,
+        .billing-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            background: var(--pale);
+            color: var(--orange);
+            border-radius: 10px;
+            font-size: 20px;
+        }
+
+        .workflow-number {
+            float: right;
+            color: #aab6bf;
+            font-weight: 800;
+        }
+
+        .workflow-card h4,
+        .billing-card h4,
+        .module-card h4 {
+            margin: 15px 0 7px;
+            color: var(--navy);
+            font-size: 14px;
+        }
+
+        .workflow-card p,
+        .billing-card p,
+        .module-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .billing-card small {
+            display: block;
+            color: var(--orange);
+            font-weight: 700;
+            margin-top: 13px;
+        }
+
+        /* Forms */
+
+        .form-panel {
+            padding: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            font-weight: 750;
+            color: #526575;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            border: 1px solid #dce4ea;
+            border-radius: 8px;
+            padding: 11px 12px;
+            background: #fff;
+            color: var(--ink);
+            outline: none;
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(241,90,10,.09);
+        }
+
+        .form-group textarea {
+            min-height: 95px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 9px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Filters */
+
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .filter-bar input,
+        .filter-bar select {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 9px 11px;
+            font-size: 12px;
+            outline: none;
+        }
+
+        /* Alerts */
+
+        .alert {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin: 0 0 14px;
+            background: #edf7ff;
+            border: 1px solid #cfe7f8;
+            color: #175ea8;
+            font-size: 12px;
+        }
+
+        .alert-success {
+            background: #eaf8ef;
+            border-color: #c6ead2;
+            color: #167447;
+        }
+
+        .alert-error,
+        .alert-danger {
+            background: #fff0f0;
+            border-color: #ffcaca;
+            color: #b42318;
+        }
+
+        /* Pagination */
+
+        .pagination {
+            display: flex;
+            gap: 7px;
+            justify-content: flex-end;
+            padding: 16px;
+        }
+
+        .pagination a,
+        .pagination span {
+            padding: 7px 11px;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: #fff;
+            font-size: 11px;
+        }
+
+        .pagination .current {
+            background: var(--navy);
+            color: white;
+            border-color: var(--navy);
+        }
+
+        /* =====================================
+           RESPONSIVE
+        ===================================== */
+
+        @media(max-width: 1100px) {
+            .warehouse-workflow,
+            .billing-grid,
+            .card-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 900px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .portal-main {
+                margin-left: 0;
+            }
+
+            .sidebar-toggle {
+                display: block;
+            }
+
+            .sidebar-overlay.show {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(7,24,39,.55);
+                z-index: 1000;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .portal-top {
+                min-height: 68px;
+                padding: 10px 13px;
+            }
+
+            .portal-top h1 {
+                font-size: 15px;
+            }
+
+            .section-kicker {
+                font-size: 8px;
+            }
+
+            .portal-content {
+                padding: 17px 13px;
+            }
+
+            .user-name {
+                display: none;
+            }
+
+            .stats-grid,
+            .warehouse-workflow,
+            .billing-grid,
+            .card-grid,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-row,
+            .panel-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .portal-footer {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            .form-panel {
+                padding: 15px;
+            }
+        }
+    </style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+<div class="portal-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="portalSidebar">
+
+        <a href="{% url 'wms:dashboard' %}" class="sidebar-logo">
+            <img src="{% static 'images/sthirum-logo.png' %}" alt="STHIRUM">
+        </a>
+
+        <!-- WORKSPACE -->
+        <div class="side-label">WORKSPACE</div>
+
+        <a class="side-link {% if request.resolver_match.namespace == 'wms' and request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
+           href="{% url 'wms:dashboard' %}">
+            <span class="menu-icon">▦</span>Dashboard
+        </a>
+
+        <a class="side-link {% if request.resolver_match.namespace == 'enquiries' %}active{% endif %}"
+           href="{% url 'enquiries:list' %}">
+            <span class="menu-icon">▤</span>Enquiries
+        </a>
+
+        <a class="side-link {% if request.resolver_match.namespace == 'wms' and request.resolver_match.url_name == 'customer_list' or request.resolver_match.namespace == 'wms' and request.resolver_match.url_name == 'customer_create' %}active{% endif %}"
+           href="{% url 'wms:customer_list' %}">
+            <span class="menu-icon">♙</span>Customers & Onboarding
+        </a>
+
+        <!-- WAREHOUSE MANAGEMENT -->
+        <div class="side-label">WAREHOUSE MANAGEMENT</div>
+
+        <a class="side-link {% if request.resolver_match.namespace == 'wms' and request.resolver_match.url_name == 'inward_list' or request.resolver_match.namespace == 'wms' and request.resolver_match.url_name == 'inward_detail' %}active{% endif %}"
+           href="{% url 'wms:inward_list' %}">
+            <span class="menu-icon">⇩</span>Material Inward
+        </a>
+
+        <a class="side-link {% if request.resolver_match.namespace == 'wms' and request.resolver_match.url_name == 'storage_list' or request.resolver_match.namespace == 'wms' and request.resolver_match.url_name == 'pallet_list' %}active{% endif %}"
+           href="{% url 'wms:storage_list' %}">
+            <span class="menu-icon">▦</span>Storage & Palletizing
+        </a>
+
+        <a class="side-link {% if request.resolver_match.namespace == 'wms' and request.resolver_match.url_name == 'location_list' %}active{% endif %}"
+           href="{% url 'wms:location_list' %}">
+            <span class="menu-icon">⌖</span>Warehouse Locations
+        </a>
+
+        <a class="side-link {% if request.resolver_match.namespace == 'wms' and request.resolver_match.url_name == 'inventory_list' %}active{% endif %}"
+           href="{% url 'wms:inventory_list' %}">
+            <span class="menu-icon">▣</span>Inventory Management
+        </a>
+
+        <a class="side-link {% if request.resolver_match.namespace == 'wms' and request.resolver_match.url_name == 'dispatch_list' or request.resolver_match.namespace == 'wms' and request.resolver_match.url_name == 'dispatch_create' %}active{% endif %}"
+           href="{% url 'wms:dispatch_list' %}">
+            <span class="menu-icon">⇧</span>Dispatch Orders
+        </a>
+
+        <a class="side-link {% if request.resolver_match.namespace == 'wms' and request.resolver_match.url_name == 'picking_list' or request.resolver_match.namespace == 'wms' and request.resolver_match.url_name == 'packing_list' %}active{% endif %}"
+           href="{% url 'wms:picking_list' %}">
+            <span class="menu-icon">▤</span>Picking & Packing
+        </a>
+
+        <a class="side-link {% if request.resolver_match.namespace == 'wms' and request.resolver_match.url_name == 'outward_list' %}active{% endif %}"
+           href="{% url 'wms:outward_list' %}">
+            <span class="menu-icon">↗</span>Material Outward
+        </a>
+
+        <!-- BILLING & FINANCE -->
+        <div class="side-label">BILLING & FINANCE</div>
+
+        <a class="side-link" href="{% url 'admin:wms_warehousecontract_changelist' %}">
+            <span class="menu-icon">₹</span>Customer Contracts
+        </a>
+
+        <a class="side-link" href="{% url 'admin:index' %}">
+            <span class="menu-icon">▤</span>Billing & Invoices
+        </a>
+
+        <a class="side-link" href="{% url 'admin:index' %}">
+            <span class="menu-icon">⇄</span>Payment Collection
+        </a>
+
+        <a class="side-link" href="{% url 'admin:index' %}">
+            <span class="menu-icon">◷</span>Outstanding Payments
+        </a>
+
+        <a class="side-link" href="{% url 'admin:index' %}">
+            <span class="menu-icon">▥</span>Credit / On Account
+        </a>
+
+        <!-- REPORTS -->
+        <div class="side-label">REPORTS & ANALYTICS</div>
+
+        <a class="side-link" href="{% url 'admin:index' %}">
+            <span class="menu-icon">▥</span>Warehouse Reports
+        </a>
+
+        <a class="side-link" href="{% url 'admin:index' %}">
+            <span class="menu-icon">₹</span>Revenue Reports
+        </a>
+
+        <a class="side-link" href="{% url 'admin:index' %}">
+            <span class="menu-icon">▤</span>Customer Statements
+        </a>
+
+        <!-- SYSTEM -->
+        <div class="side-label">SYSTEM</div>
+
+        <a class="side-link" href="{% url 'admin:index' %}">
+            <span class="menu-icon">⚙</span>Administration
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <form method="post"
+              action="{% url 'accounts:logout' %}"
+              class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="side-link logout-link">
+                <span class="menu-icon">↪</span>
+                Logout
+            </button>
+        </form>
+
+    </aside>
+
+    <!-- MOBILE OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN AREA -->
+    <main class="portal-main">
+
+        <!-- HEADER -->
+        <header class="portal-top">
+
+            <div class="portal-top-left">
+
+                <button class="sidebar-toggle"
+                        id="sidebarToggle"
+                        type="button"
+                        aria-label="Toggle navigation"
+                        aria-expanded="false">
+                    ☰
+                </button>
+
+                <div>
+                    <span class="section-kicker">
+                        STHIRUM WAREHOUSE & LOGISTICS
+                    </span>
+
+                    <h1>
+                        {% block page_heading %}Management Portal{% endblock %}
+                    </h1>
+                </div>
+
+            </div>
+
+            <!-- USER PROFILE -->
+            <div class="user-chip">
+
+                <div class="user-avatar">
+                    {{ request.user.first_name|default:request.user.username|slice:":1"|upper }}
+                </div>
+
+                <div class="user-name">
+                    {{ request.user.get_full_name|default:request.user.username }}
+
+                    <div class="user-online">
+                        ● Online
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <div class="portal-content">
+
+            {% include "includes/messages.html" %}
+
+            {% block body %}
+            {% endblock %}
+
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="portal-footer">
+            <span>© {% now "Y" %} STHIRUM Warehouse & Logistics Private Limited.</span>
+            <span>All Rights Reserved.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- SIDEBAR JAVASCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const sidebar = document.getElementById("portalSidebar");
+    const toggle = document.getElementById("sidebarToggle");
+    const overlay = document.getElementById("sidebarOverlay");
+
+    if (!sidebar || !toggle || !overlay) {
+        return;
+    }
+
+    function openSidebar() {
+        sidebar.classList.add("open");
+        overlay.classList.add("show");
+        toggle.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeSidebar() {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+        toggle.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+    }
+
+    toggle.addEventListener("click", function () {
+        if (sidebar.classList.contains("open")) {
+            closeSidebar();
+        } else {
+            openSidebar();
+        }
+    });
+
+    overlay.addEventListener("click", closeSidebar);
+
+    sidebar.querySelectorAll(".side-link").forEach(function (link) {
+        link.addEventListener("click", function () {
+            if (window.innerWidth <= 900) {
+                closeSidebar();
+            }
+        });
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeSidebar();
+        }
+    });
+
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 900) {
+            closeSidebar();
+        }
+    });
+
+});
+</script>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

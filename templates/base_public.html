@@ -1,0 +1,542 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}{% if website_company and website_company.meta_title %}{{ website_company.meta_title }}{% elif website_company %}{{ website_company.company_name }}{% else %}STHIRUM | Warehouse & Logistics{% endif %}{% endblock %}</title>
+
+    <meta name="description" content="{% block meta_description %}{% if website_company and website_company.meta_description %}{{ website_company.meta_description }}{% else %}STHIRUM Warehouse & Logistics Management System. Smart warehousing, inventory and logistics solutions.{% endif %}{% endblock %}">
+    {% if website_company and website_company.meta_keywords %}
+    <meta name="keywords" content="{{ website_company.meta_keywords }}">
+    {% endif %}
+    {% if website_company and website_company.favicon %}
+    <link rel="icon" href="{{ website_company.favicon.url }}">
+    {% endif %}
+    <meta name="theme-color" content="#0b2d49">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #0b2d49;
+            --navy-dark: #071f35;
+            --orange: #f15a0a;
+            --orange-dark: #d94d06;
+            --bg: #f4f7fa;
+            --ink: #24394b;
+            --muted: #788896;
+            --line: #e5ebf0;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--ink);
+            background: var(--white);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navigation */
+        .public-navbar {
+            width: 100%;
+            height: 76px;
+            background: var(--white);
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1250px;
+            margin: auto;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .brand-icon img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .top-contact-bar {
+            background: var(--navy-dark);
+            color: #e8eef3;
+            font-size: 11px;
+            padding: 7px 25px;
+        }
+
+        .top-contact-inner {
+            max-width: 1250px;
+            margin: auto;
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .top-contact-inner a:hover { color: #fff; }
+
+        .announcement-bar {
+            background: var(--orange);
+            color: #fff;
+            text-align: center;
+            padding: 8px 18px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .footer-logo {
+            max-width: 175px;
+            max-height: 70px;
+            object-fit: contain;
+            object-position: left center;
+            margin-bottom: 12px;
+        }
+
+        .footer-socials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 18px;
+        }
+
+        .footer-socials a {
+            color: #d6e0e8;
+            font-size: 12px;
+        }
+
+        .footer-contact {
+            color: #aebdca;
+            font-size: 12px;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+        }
+
+        .brand-name {
+            color: var(--navy);
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -.8px;
+        }
+
+        .brand-subtitle {
+            display: block;
+            font-size: 9px;
+            color: var(--muted);
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            margin-top: -4px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink);
+            transition: .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+
+        .nav-login {
+            background: var(--orange);
+            color: white !important;
+            padding: 11px 23px;
+            border-radius: 7px;
+            font-weight: 700 !important;
+        }
+
+        .nav-login:hover {
+            background: var(--orange-dark);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            border: none;
+            background: transparent;
+            color: var(--navy);
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        /* Main content */
+        .public-main {
+            min-height: 65vh;
+        }
+
+        .messages-container {
+            max-width: 1250px;
+            margin: 15px auto 0;
+            padding: 0 25px;
+        }
+
+        .message {
+            padding: 12px 16px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .message.success {
+            background: #e8f7ef;
+            color: #167447;
+        }
+
+        .message.error {
+            background: #fff0f0;
+            color: #b42318;
+        }
+
+        .message.warning {
+            background: #fff7e6;
+            color: #946200;
+        }
+
+        .message.info {
+            background: #eaf4ff;
+            color: #175ea8;
+        }
+
+        /* Footer */
+        .public-footer {
+            background: var(--navy-dark);
+            color: #d6e0e8;
+            padding: 48px 25px 20px;
+        }
+
+        .footer-container {
+            max-width: 1250px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 50px;
+        }
+
+        .footer-brand {
+            color: white;
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .footer-description {
+            max-width: 390px;
+            color: #aebdca;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .footer-column h4 {
+            color: white;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #aebdca;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1250px;
+            margin: 35px auto 0;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255,255,255,.12);
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: #9eafbd;
+            font-size: 11px;
+        }
+
+        @media (max-width: 768px) {
+            .top-contact-inner { justify-content: center; gap: 8px 15px; }
+            .public-navbar {
+                height: 68px;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 68px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 20px 25px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 18px;
+                border-bottom: 1px solid var(--line);
+                box-shadow: 0 10px 20px rgba(0,0,0,.06);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-login {
+                text-align: center;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+    </style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+    {% if website_company and website_company.show_announcement and website_company.announcement_text %}
+    <div class="announcement-bar">
+        {{ website_company.announcement_text }}
+    </div>
+    {% endif %}
+
+    {% if website_company %}
+        {% if website_company.show_phone_in_topbar or website_company.show_email_in_topbar %}
+        <div class="top-contact-bar">
+            <div class="top-contact-inner">
+                {% if website_company.show_phone_in_topbar and website_company.phone %}
+                    <a href="tel:{{ website_company.phone }}">☎ {{ website_company.phone }}</a>
+                {% endif %}
+                {% if website_company.show_email_in_topbar and website_company.email %}
+                    <a href="mailto:{{ website_company.email }}">✉ {{ website_company.email }}</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    {% endif %}
+
+    <!-- Navigation -->
+    <header class="public-navbar">
+        <div class="nav-container">
+            <a href="/" class="brand" aria-label="{{ website_company.company_name|default:'STHIRUM' }}">
+                <div class="brand-icon">
+                    {% if website_company and website_company.logo %}
+                        <img src="{{ website_company.logo.url }}" alt="{{ website_company.company_name }}">
+                    {% else %}
+                        <span style="background:var(--orange);color:#fff;border-radius:10px;padding:7px 12px;font-weight:800;">S</span>
+                    {% endif %}
+                </div>
+                <div>
+                    <div class="brand-name">{{ website_company.company_name|default:"STHIRUM" }}</div>
+                    {% if website_company and website_company.tagline %}
+                        <span class="brand-subtitle">{{ website_company.tagline }}</span>
+                    {% else %}
+                        <span class="brand-subtitle">WAREHOUSE &amp; LOGISTICS</span>
+                    {% endif %}
+                </div>
+            </a>
+
+            <button class="mobile-menu-btn"
+                    type="button"
+                    onclick="togglePublicMenu()"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    id="publicMenuButton">
+                ☰
+            </button>
+
+            <nav class="nav-links" id="publicNavLinks">
+                {% for item in header_menu_items %}
+                    <a href="{{ item.url }}"
+                       {% if item.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                        {{ item.title }}
+                    </a>
+                {% empty %}
+                    <a href="/">Home</a>
+                    <a href="/#about">About Us</a>
+                    <a href="/#services">Services</a>
+                    <a href="/#contact">Contact</a>
+                {% endfor %}
+
+                <a href="{% url 'accounts:login' %}" class="nav-login">
+                    {% if website_company %}{{ website_company.header_login_text|default:"Customer Login" }}{% else %}Customer Login{% endif %} →
+                </a>
+                {% if website_company and website_company.header_quote_text %}
+                    <a href="/#contact">{{ website_company.header_quote_text }}</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="public-main">
+
+        {% if messages %}
+            <div class="messages-container">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block body %}{% endblock %}
+
+    </main>
+
+    <!-- Footer -->
+    {% if not website_company or website_company.show_footer %}
+    <footer class="public-footer">
+        <div class="footer-container">
+            <div>
+                {% if website_company and website_company.footer_logo %}
+                    <img class="footer-logo" src="{{ website_company.footer_logo.url }}" alt="{{ website_company.company_name }}">
+                {% elif website_company and website_company.logo %}
+                    <img class="footer-logo" src="{{ website_company.logo.url }}" alt="{{ website_company.company_name }}">
+                {% else %}
+                    <div class="footer-brand">{{ website_company.company_name|default:"STHIRUM" }}</div>
+                {% endif %}
+
+                <p class="footer-description">
+                    {% if website_company %}
+                        {{ website_company.footer_description|default:website_company.about_text|default:"Warehouse and logistics management solutions." }}
+                    {% else %}
+                        Warehouse and logistics management solutions.
+                    {% endif %}
+                </p>
+
+                {% if website_social_links %}
+                <div class="footer-socials">
+                    {% for social in website_social_links %}
+                        <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer">
+                            {{ social.get_platform_display }}
+                        </a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                {% for item in footer_menu_items %}
+                    <a href="{{ item.url }}"
+                       {% if item.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                        {{ item.title }}
+                    </a>
+                {% empty %}
+                    <a href="/">Home</a>
+                    <a href="/#about">About Us</a>
+                    <a href="/#services">Our Services</a>
+                    <a href="/#contact">Contact</a>
+                {% endfor %}
+            </div>
+
+            <div class="footer-column">
+                <h4>Contact</h4>
+                {% if website_company %}
+                    {% if website_company.address %}
+                        <p class="footer-contact">{{ website_company.address|linebreaksbr }}</p>
+                    {% endif %}
+                    {% if website_company.phone %}
+                        <a href="tel:{{ website_company.phone }}">{{ website_company.phone }}</a>
+                    {% endif %}
+                    {% if website_company.secondary_phone %}
+                        <a href="tel:{{ website_company.secondary_phone }}">{{ website_company.secondary_phone }}</a>
+                    {% endif %}
+                    {% if website_company.whatsapp_number %}
+                        <a href="https://wa.me/{{ website_company.whatsapp_number }}">WhatsApp</a>
+                    {% endif %}
+                    {% if website_company.email %}
+                        <a href="mailto:{{ website_company.email }}">{{ website_company.email }}</a>
+                    {% endif %}
+                {% endif %}
+                <a href="{% url 'accounts:login' %}">Customer / Staff Login</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>
+                {% if website_company and website_company.copyright_text %}
+                    {{ website_company.copyright_text }}
+                {% else %}
+                    © {% now "Y" %} {{ website_company.company_name|default:"STHIRUM" }}. All rights reserved.
+                {% endif %}
+            </span>
+            <span>{{ website_company.tagline|default:"Warehouse Management System" }}</span>
+        </div>
+    </footer>
+    {% endif %}
+
+    <script>
+        function togglePublicMenu() {
+            const nav = document.getElementById("publicNavLinks");
+            const button = document.getElementById("publicMenuButton");
+            const isOpen = nav.classList.toggle("show");
+            if (button) {
+                button.setAttribute("aria-expanded", isOpen ? "true" : "false");
+                button.textContent = isOpen ? "✕" : "☰";
+            }
+        }
+    </script>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>

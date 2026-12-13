@@ -1,0 +1,658 @@
+
+{% extends "base.html" %}
+
+{% block title %}WMS Dashboard | STHIRUM{% endblock %}
+{% block page_heading %}Warehouse Dashboard{% endblock %}
+
+{% block body %}
+
+<style>
+.wms-dashboard {
+    padding: 10px 0;
+    color: #172b4d;
+}
+
+.wms-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.wms-header h2 {
+    font-size: 24px;
+    font-weight: 750;
+    margin: 0;
+    color: #0b2d49;
+}
+
+.wms-header p {
+    color: #8490a2;
+    margin: 6px 0 0;
+    font-size: 13px;
+}
+
+.wms-header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.wms-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.wms-btn-primary {
+    background: #f15a0a;
+    color: #fff;
+}
+
+.wms-btn-primary:hover {
+    background: #d94d05;
+    color: #fff;
+}
+
+.wms-btn-light {
+    background: #eef3f7;
+    color: #0b2d49;
+}
+
+.wms-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.wms-card {
+    background: #fff;
+    padding: 19px;
+    border-radius: 12px;
+    border: 1px solid #e9edf2;
+    box-shadow: 0 3px 12px rgba(0,0,0,.025);
+    transition: .2s;
+}
+
+.wms-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(0,0,0,.07);
+}
+
+.wms-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 13px;
+}
+
+.wms-card-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff1e9;
+    border-radius: 10px;
+    font-size: 21px;
+}
+
+.wms-card-label {
+    font-size: 12px;
+    color: #8490a2;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.wms-card-value {
+    font-size: 27px;
+    font-weight: 750;
+    color: #0b2d49;
+}
+
+.wms-card-footer {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 7px;
+}
+
+.wms-section {
+    background: #fff;
+    border: 1px solid #e9edf2;
+    border-radius: 12px;
+    padding: 21px;
+    margin-bottom: 20px;
+}
+
+.wms-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.wms-section-header h5 {
+    font-weight: 700;
+    margin: 0;
+    font-size: 16px;
+    color: #0b2d49;
+}
+
+.wms-section-header a {
+    color: #f15a0a;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.wms-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.wms-shortcut {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #edf0f4;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #26364d;
+    background: #fafbfd;
+    transition: .2s;
+}
+
+.wms-shortcut:hover {
+    background: #fff1e9;
+    border-color: #f15a0a;
+    color: #0b2d49;
+    transform: translateY(-2px);
+}
+
+.wms-shortcut-icon {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 9px;
+    background: #fff1e9;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.wms-shortcut strong {
+    display: block;
+    font-size: 12px;
+}
+
+.wms-shortcut small {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.wms-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.wms-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.wms-table th {
+    background: #f8fafc;
+    color: #748094;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .3px;
+    padding: 13px 12px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.wms-table td {
+    padding: 13px 12px;
+    font-size: 12px;
+    color: #475569;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.wms-table tbody tr:hover {
+    background: #fafcff;
+}
+
+.wms-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #eef2ff;
+    color: #3949ab;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.wms-status-completed,
+.wms-status-dispatched,
+.wms-status-delivered {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.wms-status-cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.wms-status-pending,
+.wms-status-draft,
+.wms-status-received {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.wms-empty {
+    text-align: center;
+    padding: 30px !important;
+    color: #94a3b8 !important;
+}
+
+.wms-bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media(max-width:1100px) {
+    .wms-grid,
+    .wms-shortcuts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:900px) {
+    .wms-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:600px) {
+    .wms-dashboard {
+        padding: 5px;
+    }
+
+    .wms-header h2 {
+        font-size: 21px;
+    }
+
+    .wms-grid,
+    .wms-shortcuts {
+        grid-template-columns: 1fr;
+    }
+
+    .wms-card-value {
+        font-size: 23px;
+    }
+}
+</style>
+
+<div class="wms-dashboard">
+
+    <!-- DASHBOARD HEADER -->
+    <div class="wms-header">
+        <div>
+            <h2>Warehouse Management</h2>
+            <p>STHIRUM Warehouse &amp; Logistics | Operations Dashboard</p>
+        </div>
+
+        <div class="wms-header-actions">
+            <a href="{% url 'wms:dashboard' %}" class="wms-btn wms-btn-light">
+                ↻ Refresh
+            </a>
+
+            <a href="{% url 'admin:index' %}" class="wms-btn wms-btn-primary">
+                ⚙ Administration
+            </a>
+        </div>
+    </div>
+
+    <!-- MASTER SUMMARY -->
+    <div class="wms-grid">
+
+        <div class="wms-card">
+            <div class="wms-card-top">
+                <div class="wms-card-icon">🏢</div>
+            </div>
+            <div class="wms-card-label">Active Warehouses</div>
+            <div class="wms-card-value">{{ total_warehouses|default:0 }}</div>
+            <div class="wms-card-footer">Registered facilities</div>
+        </div>
+
+        <div class="wms-card">
+            <div class="wms-card-top">
+                <div class="wms-card-icon">👥</div>
+            </div>
+            <div class="wms-card-label">Active Customers</div>
+            <div class="wms-card-value">{{ total_customers|default:0 }}</div>
+            <div class="wms-card-footer">Customers with active contracts</div>
+        </div>
+
+        <div class="wms-card">
+            <div class="wms-card-top">
+                <div class="wms-card-icon">📄</div>
+            </div>
+            <div class="wms-card-label">Active Contracts</div>
+            <div class="wms-card-value">{{ total_contracts|default:0 }}</div>
+            <div class="wms-card-footer">Current customer agreements</div>
+        </div>
+
+        <div class="wms-card">
+            <div class="wms-card-top">
+                <div class="wms-card-icon">📍</div>
+            </div>
+            <div class="wms-card-label">Storage Locations</div>
+            <div class="wms-card-value">{{ total_locations|default:0 }}</div>
+            <div class="wms-card-footer">Active warehouse locations</div>
+        </div>
+
+    </div>
+
+    <!-- INVENTORY SUMMARY -->
+    <div class="wms-grid">
+
+        <div class="wms-card">
+            <div class="wms-card-top">
+                <div class="wms-card-icon">📦</div>
+            </div>
+            <div class="wms-card-label">Total Pallets</div>
+            <div class="wms-card-value">{{ total_pallets|default:0 }}</div>
+            <div class="wms-card-footer">Registered pallets</div>
+        </div>
+
+        <div class="wms-card">
+            <div class="wms-card-top">
+                <div class="wms-card-icon">🟢</div>
+            </div>
+            <div class="wms-card-label">Occupied Pallets</div>
+            <div class="wms-card-value">{{ occupied_pallets|default:0 }}</div>
+            <div class="wms-card-footer">Occupied or partially occupied</div>
+        </div>
+
+        <div class="wms-card">
+            <div class="wms-card-top">
+                <div class="wms-card-icon">🟡</div>
+            </div>
+            <div class="wms-card-label">Available Pallets</div>
+            <div class="wms-card-value">{{ available_pallets|default:0 }}</div>
+            <div class="wms-card-footer">Available for allocation</div>
+        </div>
+
+        <div class="wms-card">
+            <div class="wms-card-top">
+                <div class="wms-card-icon">📊</div>
+            </div>
+            <div class="wms-card-label">Total Stock Quantity</div>
+            <div class="wms-card-value">{{ total_stock|default:0|floatformat:2 }}</div>
+            <div class="wms-card-footer">Sum across inventory records</div>
+        </div>
+
+    </div>
+
+    <!-- OPERATIONS SUMMARY -->
+    <div class="wms-grid">
+
+        <div class="wms-card">
+            <div class="wms-card-top">
+                <div class="wms-card-icon">📥</div>
+            </div>
+            <div class="wms-card-label">Pending Inwards</div>
+            <div class="wms-card-value">{{ pending_inwards|default:0 }}</div>
+            <div class="wms-card-footer">Awaiting completion</div>
+        </div>
+
+        <div class="wms-card">
+            <div class="wms-card-top">
+                <div class="wms-card-icon">✅</div>
+            </div>
+            <div class="wms-card-label">Completed Inwards</div>
+            <div class="wms-card-value">{{ completed_inwards|default:0 }}</div>
+            <div class="wms-card-footer">Completed GRN records</div>
+        </div>
+
+        <div class="wms-card">
+            <div class="wms-card-top">
+                <div class="wms-card-icon">🚚</div>
+            </div>
+            <div class="wms-card-label">Pending Dispatches</div>
+            <div class="wms-card-value">{{ pending_dispatches|default:0 }}</div>
+            <div class="wms-card-footer">Awaiting dispatch</div>
+        </div>
+
+        <div class="wms-card">
+            <div class="wms-card-top">
+                <div class="wms-card-icon">📤</div>
+            </div>
+            <div class="wms-card-label">Completed Dispatches</div>
+            <div class="wms-card-value">{{ completed_dispatches|default:0 }}</div>
+            <div class="wms-card-footer">Dispatched orders</div>
+        </div>
+
+    </div>
+
+    <!-- QUICK ACCESS -->
+    <div class="wms-section">
+
+        <div class="wms-section-header">
+            <h5>Warehouse Operations</h5>
+        </div>
+
+        <div class="wms-shortcuts">
+
+            <a href="{% url 'wms:customer_list' %}" class="wms-shortcut">
+                <div class="wms-shortcut-icon">👥</div>
+                <div>
+                    <strong>Customer Management</strong>
+                    <small>Customer onboarding</small>
+                </div>
+            </a>
+
+            <a href="{% url 'wms:location_list' %}" class="wms-shortcut">
+                <div class="wms-shortcut-icon">📍</div>
+                <div>
+                    <strong>Warehouse Locations</strong>
+                    <small>Zones, racks and bins</small>
+                </div>
+            </a>
+
+            <a href="{% url 'wms:inward_list' %}" class="wms-shortcut">
+                <div class="wms-shortcut-icon">📥</div>
+                <div>
+                    <strong>Material Inward</strong>
+                    <small>GRN and receiving</small>
+                </div>
+            </a>
+
+            <a href="{% url 'wms:storage_list' %}" class="wms-shortcut">
+                <div class="wms-shortcut-icon">🏭</div>
+                <div>
+                    <strong>Storage Management</strong>
+                    <small>Storage and palletizing</small>
+                </div>
+            </a>
+
+            <a href="{% url 'wms:pallet_list' %}" class="wms-shortcut">
+                <div class="wms-shortcut-icon">📦</div>
+                <div>
+                    <strong>Pallet Management</strong>
+                    <small>Pallet allocation</small>
+                </div>
+            </a>
+
+            <a href="{% url 'wms:inventory_list' %}" class="wms-shortcut">
+                <div class="wms-shortcut-icon">📊</div>
+                <div>
+                    <strong>Inventory Management</strong>
+                    <small>Customer-wise stock</small>
+                </div>
+            </a>
+
+            <a href="{% url 'wms:picking_list' %}" class="wms-shortcut">
+                <div class="wms-shortcut-icon">🛒</div>
+                <div>
+                    <strong>Picking</strong>
+                    <small>Order picking operations</small>
+                </div>
+            </a>
+
+            <a href="{% url 'wms:packing_list' %}" class="wms-shortcut">
+                <div class="wms-shortcut-icon">📦</div>
+                <div>
+                    <strong>Packing</strong>
+                    <small>Order packing operations</small>
+                </div>
+            </a>
+
+            <a href="{% url 'wms:dispatch_list' %}" class="wms-shortcut">
+                <div class="wms-shortcut-icon">🚚</div>
+                <div>
+                    <strong>Dispatch Orders</strong>
+                    <small>Dispatch management</small>
+                </div>
+            </a>
+
+            <a href="{% url 'wms:outward_list' %}" class="wms-shortcut">
+                <div class="wms-shortcut-icon">📤</div>
+                <div>
+                    <strong>Material Outward</strong>
+                    <small>Gate pass and outward</small>
+                </div>
+            </a>
+
+            <a href="{% url 'admin:index' %}" class="wms-shortcut">
+                <div class="wms-shortcut-icon">📄</div>
+                <div>
+                    <strong>Contracts &amp; Rates</strong>
+                    <small>Customer agreements</small>
+                </div>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- RECENT OPERATIONS -->
+    <div class="wms-bottom-grid">
+
+        <!-- RECENT INWARD -->
+        <div class="wms-section">
+
+            <div class="wms-section-header">
+                <h5>Recent Material Inward</h5>
+                <a href="{% url 'wms:inward_list' %}">View All →</a>
+            </div>
+
+            <div class="wms-table-wrap">
+                <table class="wms-table">
+                    <thead>
+                        <tr>
+                            <th>Inward No.</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for inward in recent_inwards %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'wms:inward_detail' inward.pk %}">
+                                    <strong>{{ inward.inward_number }}</strong>
+                                </a>
+                            </td>
+                            <td>{{ inward.customer }}</td>
+                            <td>{{ inward.inward_date|date:"d-m-Y" }}</td>
+                            <td>
+                                <span class="wms-status wms-status-{{ inward.status|lower }}">
+                                    {{ inward.get_status_display }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="wms-empty">
+                                No inward transactions available.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- RECENT DISPATCH -->
+        <div class="wms-section">
+
+            <div class="wms-section-header">
+                <h5>Recent Dispatch Orders</h5>
+                <a href="{% url 'wms:dispatch_list' %}">View All →</a>
+            </div>
+
+            <div class="wms-table-wrap">
+                <table class="wms-table">
+                    <thead>
+                        <tr>
+                            <th>Dispatch No.</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for dispatch in recent_dispatches %}
+                        <tr>
+                            <td>
+                                <strong>{{ dispatch.dispatch_number }}</strong>
+                            </td>
+                            <td>{{ dispatch.customer }}</td>
+                            <td>{{ dispatch.order_date|date:"d-m-Y" }}</td>
+                            <td>
+                                <span class="wms-status wms-status-{{ dispatch.status|lower }}">
+                                    {{ dispatch.get_status_display }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="wms-empty">
+                                No dispatch orders available.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

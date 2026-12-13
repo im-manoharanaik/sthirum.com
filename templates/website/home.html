@@ -1,0 +1,1378 @@
+
+{% extends "base_public.html" %}
+{% load static %}
+
+{% block title %}STHIRUM | Warehouse & Logistics Solutions{% endblock %}
+
+{% block meta_description %}STHIRUM provides professional warehousing, storage, pallet management, material handling, inventory management and logistics solutions.{% endblock %}
+
+{% block extra_head %}
+<style>
+:root {
+    --navy:#0b2d49;
+    --navy-dark:#071f35;
+    --orange:#f15a0a;
+    --light:#f5f8fb;
+    --text:#263b4d;
+    --muted:#718190;
+    --border:#e5ebf0;
+}
+
+html { scroll-behavior:smooth; }
+
+.public-main { min-height:0; }
+
+.container {
+    width:min(1180px,92%);
+    margin:auto;
+}
+
+.btn {
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    padding:13px 21px;
+    border-radius:7px;
+    font-weight:700;
+    font-size:13px;
+    border:0;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.btn-orange {
+    background:var(--orange);
+    color:#fff;
+}
+
+.btn-orange:hover {
+    background:#d94d06;
+    transform:translateY(-2px);
+}
+
+.btn-outline {
+    border:1px solid var(--navy);
+    color:var(--navy);
+    background:transparent;
+}
+
+.btn-outline:hover {
+    background:var(--navy);
+    color:#fff;
+}
+
+.section { padding:85px 0; }
+.section-light { background:var(--light); }
+
+.section-heading {
+    max-width:720px;
+    margin:0 auto 42px;
+    text-align:center;
+}
+
+.section-kicker {
+    color:var(--orange);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+.section-heading h2 {
+    font-size:clamp(27px,4vw,40px);
+    line-height:1.2;
+    color:var(--navy);
+    margin:12px 0;
+}
+
+.section-heading p {
+    color:var(--muted);
+    line-height:1.8;
+    font-size:14px;
+}
+
+/* HERO */
+
+.hero {
+    position:relative;
+    min-height:620px;
+    background:var(--navy-dark);
+    overflow:hidden;
+    color:#fff;
+}
+
+.hero-slide {
+    position:absolute;
+    inset:0;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .8s ease, visibility .8s ease;
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-slide.active {
+    opacity:1;
+    visibility:visible;
+    z-index:1;
+}
+
+.hero-overlay {
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        90deg,
+        rgba(5,25,43,.94),
+        rgba(5,25,43,.70),
+        rgba(5,25,43,.20)
+    );
+}
+
+.hero-content {
+    position:relative;
+    z-index:3;
+    max-width:760px;
+    padding:145px 0 130px;
+}
+
+.hero-content h1 {
+    font-size:clamp(36px,5.5vw,65px);
+    line-height:1.1;
+    color:#fff;
+    margin:18px 0;
+    font-weight:800;
+}
+
+.hero-content p {
+    max-width:650px;
+    color:#e0e9f0;
+    font-size:17px;
+    line-height:1.8;
+}
+
+.hero-buttons {
+    display:flex;
+    flex-wrap:wrap;
+    gap:13px;
+    margin-top:30px;
+}
+
+.hero-dots {
+    position:absolute;
+    z-index:5;
+    bottom:28px;
+    left:4%;
+    display:flex;
+    gap:9px;
+}
+
+.hero-dot {
+    width:11px;
+    height:11px;
+    padding:0;
+    border:0;
+    border-radius:50%;
+    background:#ffffff80;
+    cursor:pointer;
+}
+
+.hero-dot.active { background:var(--orange); }
+
+/* HIGHLIGHTS */
+
+.highlights {
+    background:var(--orange);
+    color:white;
+}
+
+.highlight-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+}
+
+.highlight {
+    text-align:center;
+    padding:27px 14px;
+    border-right:1px solid #ffffff45;
+}
+
+.highlight:last-child { border:0; }
+
+.highlight strong {
+    display:block;
+    font-size:23px;
+    font-weight:800;
+}
+
+.highlight span {
+    font-size:12px;
+    opacity:.95;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:55px;
+    align-items:center;
+}
+
+.about-image {
+    position:relative;
+}
+
+.about-image img {
+    width:100%;
+    height:440px;
+    object-fit:cover;
+    border-radius:13px;
+}
+
+.about-content h2 {
+    color:var(--navy);
+    font-size:clamp(29px,4vw,39px);
+    line-height:1.2;
+    margin:13px 0;
+}
+
+.about-content h3 {
+    font-size:17px;
+    color:var(--orange);
+    margin-bottom:12px;
+}
+
+.about-content p {
+    color:var(--muted);
+    line-height:1.9;
+    font-size:14px;
+}
+
+.about-points {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin:25px 0;
+}
+
+.about-point {
+    padding:13px;
+    background:var(--light);
+    border-radius:8px;
+    color:var(--navy);
+    font-size:12px;
+    font-weight:700;
+}
+
+/* SERVICES */
+
+.service-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:23px;
+}
+
+.service-card {
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+    transition:.25s;
+}
+
+.service-card:hover {
+    transform:translateY(-5px);
+    box-shadow:0 12px 30px rgba(11,45,73,.09);
+}
+
+.service-card img {
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.service-placeholder {
+    height:220px;
+    display:grid;
+    place-items:center;
+    background:#eaf0f5;
+    color:var(--navy);
+    font-size:44px;
+}
+
+.service-body { padding:23px; }
+
+.service-body h3 {
+    color:var(--navy);
+    font-size:18px;
+    margin:0 0 10px;
+}
+
+.service-body p {
+    color:var(--muted);
+    line-height:1.8;
+    font-size:13px;
+}
+
+.service-link {
+    display:inline-block;
+    margin-top:10px;
+    color:var(--orange);
+    font-size:12px;
+    font-weight:800;
+}
+
+/* WAREHOUSE WORKFLOW */
+
+.workflow-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:17px;
+}
+
+.workflow-card {
+    background:white;
+    padding:24px 20px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    transition:.2s;
+}
+
+.workflow-card:hover {
+    border-color:var(--orange);
+    transform:translateY(-3px);
+}
+
+.workflow-number {
+    color:var(--orange);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.workflow-card h3 {
+    color:var(--navy);
+    font-size:16px;
+    margin:13px 0 8px;
+}
+
+.workflow-card p {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.8;
+    margin:0;
+}
+
+/* COMMERCIAL MODEL */
+
+.commercial-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.commercial-card {
+    padding:25px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    background:white;
+}
+
+.commercial-card h3 {
+    color:var(--navy);
+    font-size:16px;
+    margin:0 0 9px;
+}
+
+.commercial-card p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+    margin:0;
+}
+
+/* WHY STHIRUM */
+
+.why-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.why-card {
+    padding:25px;
+    border:1px solid var(--border);
+    border-radius:11px;
+}
+
+.why-icon {
+    width:43px;
+    height:43px;
+    display:grid;
+    place-items:center;
+    border-radius:10px;
+    background:#fff1e9;
+    color:var(--orange);
+    font-size:20px;
+}
+
+.why-card h3 {
+    color:var(--navy);
+    font-size:16px;
+    margin:15px 0 8px;
+}
+
+.why-card p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+    margin:0;
+}
+
+/* TEAM & TESTIMONIALS */
+
+.people-grid {
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:24px;
+    align-items:stretch;
+}
+
+.person-card,
+.testimonial-card {
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+    padding:0;
+    transition:.25s ease;
+}
+
+.person-card:hover {
+    transform:translateY(-5px);
+    box-shadow:0 12px 30px rgba(11,45,73,.09);
+}
+
+.person-photo {
+    display:block;
+    width:100%;
+    height:240px;
+    object-fit:cover;
+    object-position:center 20%;
+    margin:0;
+    border-radius:0;
+}
+
+.person-card h3,
+.person-card small,
+.person-card p {
+    margin-left:22px;
+    margin-right:22px;
+}
+
+.person-card h3 {
+    color:var(--navy);
+    font-size:17px;
+    margin-top:20px;
+    margin-bottom:5px;
+}
+
+.person-card small {
+    display:block;
+    color:var(--muted);
+}
+
+.person-card p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+    margin-bottom:22px;
+}
+
+.testimonial-card {
+    padding:25px;
+}
+
+.testimonial-card h3 {
+    color:var(--navy);
+    font-size:15px;
+    margin:8px 0 3px;
+}
+
+.testimonial-card small {
+    color:var(--muted);
+}
+
+.testimonial-card p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+}
+
+.testimonial-card .quote {
+    color:var(--orange);
+    font-size:28px;
+    font-weight:800;
+}
+
+/* BRANCHES */
+
+.branch-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.branch-card {
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:25px;
+}
+
+.branch-card h3 {
+    color:var(--navy);
+    font-size:17px;
+}
+
+.branch-card p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+}
+
+.branch-card a {
+    color:var(--orange);
+    font-size:12px;
+    font-weight:800;
+}
+
+/* CONTACT */
+
+.contact-section {
+    background:var(--navy);
+    color:white;
+}
+
+.contact-grid {
+    display:grid;
+    grid-template-columns:.85fr 1.15fr;
+    gap:50px;
+    align-items:start;
+}
+
+.contact-info h2 {
+    color:#fff;
+    font-size:clamp(29px,4vw,39px);
+    line-height:1.2;
+    margin:15px 0;
+}
+
+.contact-info > p {
+    color:#cbd8e2;
+    line-height:1.9;
+    font-size:14px;
+}
+
+.contact-item {
+    margin-top:25px;
+    color:#e2eaf0;
+    font-size:13px;
+    line-height:1.9;
+}
+
+.contact-form {
+    background:#fff;
+    color:var(--text);
+    border-radius:12px;
+    padding:30px;
+}
+
+.contact-form h3 {
+    color:var(--navy);
+    margin:0 0 20px;
+    font-size:21px;
+}
+
+.form-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.form-group {
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.form-group.full { grid-column:1/-1; }
+
+.form-group label {
+    color:#526575;
+    font-size:12px;
+    font-weight:700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width:100%;
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:12px;
+    font:inherit;
+    font-size:13px;
+    outline:none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color:var(--orange);
+    box-shadow:0 0 0 3px #f15a0a15;
+}
+
+.form-group textarea {
+    min-height:110px;
+    resize:vertical;
+}
+
+.field-error {
+    color:#b42318;
+    font-size:11px;
+}
+
+.form-submit {
+    width:100%;
+    margin-top:19px;
+}
+
+.form-notice {
+    padding:12px;
+    margin-bottom:15px;
+    background:#eaf8ef;
+    color:#17633b;
+    border-radius:7px;
+    font-size:13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .workflow-grid { grid-template-columns:repeat(2,1fr); }
+    .about-grid,.contact-grid { grid-template-columns:1fr; }
+}
+
+@media(max-width:700px) {
+    .section { padding:60px 0; }
+
+    .hero { min-height:570px; }
+    .hero-content { padding:115px 0 110px; }
+    .hero-content p { font-size:15px; }
+
+    .highlight-grid { grid-template-columns:repeat(2,1fr); }
+    .highlight:nth-child(2) { border-right:0; }
+
+    .service-grid,
+    .why-grid,
+    .people-grid,
+    .branch-grid,
+    .commercial-grid {
+        grid-template-columns:1fr;
+    }
+
+    .workflow-grid { grid-template-columns:1fr; }
+
+    .about-image img { height:300px; }
+    .person-photo { height:230px; }
+    .about-points { grid-template-columns:1fr; }
+    .form-grid { grid-template-columns:1fr; }
+    .form-group.full { grid-column:auto; }
+    .contact-form { padding:22px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto; }
+    *,*::before,*::after {
+        transition:none!important;
+        animation:none!important;
+    }
+}
+</style>
+{% endblock %}
+
+{% block body %}
+
+<!-- HERO SLIDER -->
+<section class="hero" id="home">
+
+    {% for slide in slides %}
+    <div class="hero-slide {% if forloop.first %}active{% endif %}"
+         style="background-image:url('{{ slide.image.url }}')">
+
+        <div class="hero-overlay"></div>
+
+        <div class="container">
+            <div class="hero-content">
+
+                <span class="section-kicker" style="color:#ff9b65">
+                    STHIRUM WAREHOUSE & LOGISTICS
+                </span>
+
+                <h1>{{ slide.title }}</h1>
+
+                {% if slide.description %}
+                    <p>{{ slide.description }}</p>
+                {% elif slide.subtitle %}
+                    <p>{{ slide.subtitle }}</p>
+                {% endif %}
+
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-orange">
+                        Request a Quote →
+                    </a>
+
+                    <a href="#services"
+                       class="btn btn-outline"
+                       style="border-color:white;color:white">
+                        Explore Services
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    {% empty %}
+    <div class="hero-slide active"
+         style="background-image:url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1800&q=85')">
+
+        <div class="hero-overlay"></div>
+
+        <div class="container">
+            <div class="hero-content">
+                <span class="section-kicker" style="color:#ff9b65">
+                    STHIRUM WAREHOUSE & LOGISTICS
+                </span>
+
+                <h1>Smart Warehousing. Reliable Logistics.</h1>
+
+                <p>
+                    Integrated warehousing, inventory management,
+                    material handling and logistics solutions
+                    designed around your business requirements.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-orange">Request a Quote →</a>
+                    <a href="#services" class="btn btn-outline" style="border-color:white;color:white">Explore Services</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    {% if slides|length > 1 %}
+    <div class="hero-dots">
+        {% for slide in slides %}
+        <button type="button"
+                class="hero-dot {% if forloop.first %}active{% endif %}"
+                data-slide="{{ forloop.counter0 }}"
+                aria-label="Show slide {{ forloop.counter }}">
+        </button>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</section>
+
+<!-- BUSINESS HIGHLIGHTS -->
+<section class="highlights">
+    <div class="container highlight-grid">
+        <div class="highlight">
+            <strong>End-to-End</strong>
+            <span>Warehouse Operations</span>
+        </div>
+        <div class="highlight">
+            <strong>Flexible</strong>
+            <span>Customer Contracts</span>
+        </div>
+        <div class="highlight">
+            <strong>Transparent</strong>
+            <span>Billing & Reporting</span>
+        </div>
+        <div class="highlight">
+            <strong>Reliable</strong>
+            <span>Inventory Management</span>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT US -->
+<section class="section" id="about">
+    <div class="container about-grid">
+
+        <div class="about-image">
+            {% if about and about.image %}
+                <img src="{{ about.image.url }}" alt="STHIRUM warehouse facility">
+            {% else %}
+                <img src="https://images.unsplash.com/photo-1565610222536-ef125c59da2e?auto=format&fit=crop&w=1000&q=85"
+                     alt="Warehouse facility">
+            {% endif %}
+        </div>
+
+        <div class="about-content">
+
+            <span class="section-kicker">ABOUT STHIRUM</span>
+
+            <h2>
+                {% if about %}
+                    {{ about.heading }}
+                {% else %}
+                    A Warehouse Partner You Can Depend On
+                {% endif %}
+            </h2>
+
+            {% if about and about.subheading %}
+                <h3>{{ about.subheading }}</h3>
+            {% endif %}
+
+            <p>
+                {% if about %}
+                    {{ about.description|linebreaksbr }}
+                {% else %}
+                    STHIRUM Warehouse & Logistics Private Limited
+                    provides structured warehousing and logistics
+                    support to businesses seeking reliable storage,
+                    inventory visibility, material handling and
+                    dispatch operations.
+                {% endif %}
+            </p>
+
+            <div class="about-points">
+                <div class="about-point">✓ Customer-specific contracts</div>
+                <div class="about-point">✓ Organized pallet storage</div>
+                <div class="about-point">✓ Inward & outward tracking</div>
+                <div class="about-point">✓ Transparent billing</div>
+            </div>
+
+            <a href="#contact" class="btn btn-orange">
+                Talk to Our Team →
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section section-light" id="services">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-kicker">OUR SERVICES</span>
+            <h2>Complete Warehouse & Logistics Solutions</h2>
+            <p>
+                Flexible services designed to support your
+                storage, inventory, handling and distribution requirements.
+            </p>
+        </div>
+
+        <div class="service-grid">
+
+            {% for service in services %}
+            <article class="service-card">
+
+                {% if service.image %}
+                    <img src="{{ service.image.url }}" alt="{{ service.name }}">
+                {% else %}
+                    <div class="service-placeholder">▦</div>
+                {% endif %}
+
+                <div class="service-body">
+                    <h3>{{ service.name }}</h3>
+                    <p>{{ service.short_description }}</p>
+                    <a href="#contact" class="service-link">Enquire Now →</a>
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <article class="service-card">
+                <div class="service-placeholder">▦</div>
+                <div class="service-body">
+                    <h3>Warehousing & Storage</h3>
+                    <p>Secure storage solutions with organized inventory and location management.</p>
+                </div>
+            </article>
+
+            <article class="service-card">
+                <div class="service-placeholder">⇄</div>
+                <div class="service-body">
+                    <h3>Material Handling</h3>
+                    <p>Structured inward, palletizing, picking, packing and outward processes.</p>
+                </div>
+            </article>
+
+            <article class="service-card">
+                <div class="service-placeholder">⇧</div>
+                <div class="service-body">
+                    <h3>Distribution Support</h3>
+                    <p>Dispatch coordination and logistics support for business requirements.</p>
+                </div>
+            </article>
+
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+<!-- WAREHOUSE PROCESS -->
+<section class="section" id="workflow">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-kicker">OUR OPERATIONS</span>
+            <h2>Warehouse Operations, Connected</h2>
+            <p>
+                An integrated workflow that connects customer contracts,
+                goods receipt, storage, inventory, dispatch and billing.
+            </p>
+        </div>
+
+        <div class="workflow-grid">
+
+            <article class="workflow-card">
+                <span class="workflow-number">01 / ONBOARDING</span>
+                <h3>Customer Onboarding</h3>
+                <p>Customer registration, service configuration and customer-specific contract creation.</p>
+            </article>
+
+            <article class="workflow-card">
+                <span class="workflow-number">02 / CONTRACT</span>
+                <h3>Contract Management</h3>
+                <p>Define storage rates, handling rates, billing cycles, free days and payment terms.</p>
+            </article>
+
+            <article class="workflow-card">
+                <span class="workflow-number">03 / INWARD</span>
+                <h3>Material Inward</h3>
+                <p>Goods receipt, quantity verification, damage recording and inward documentation.</p>
+            </article>
+
+            <article class="workflow-card">
+                <span class="workflow-number">04 / STORAGE</span>
+                <h3>Storage & Palletizing</h3>
+                <p>Pallet creation, warehouse location allocation and stock placement.</p>
+            </article>
+
+            <article class="workflow-card">
+                <span class="workflow-number">05 / INVENTORY</span>
+                <h3>Inventory Management</h3>
+                <p>Customer-wise stock visibility, product tracking and inventory movements.</p>
+            </article>
+
+            <article class="workflow-card">
+                <span class="workflow-number">06 / ORDER</span>
+                <h3>Dispatch Orders</h3>
+                <p>Customer dispatch requests, order processing and stock allocation.</p>
+            </article>
+
+            <article class="workflow-card">
+                <span class="workflow-number">07 / PICK & PACK</span>
+                <h3>Picking & Packing</h3>
+                <p>Goods picking, quantity checking, packing and dispatch preparation.</p>
+            </article>
+
+            <article class="workflow-card">
+                <span class="workflow-number">08 / OUTWARD</span>
+                <h3>Material Outward</h3>
+                <p>Outward verification, vehicle details and dispatch documentation.</p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTRACT AND BILLING MODEL -->
+<section class="section section-light" id="billing">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-kicker">FLEXIBLE COMMERCIAL MODEL</span>
+            <h2>One Warehouse. Different Customer Contracts.</h2>
+            <p>
+                Every customer can have an independent rate structure
+                and billing arrangement based on their agreement.
+            </p>
+        </div>
+
+        <div class="commercial-grid">
+
+            <article class="commercial-card">
+                <h3>Storage Charges</h3>
+                <p>
+                    Per pallet, per square foot, per kilogram or
+                    another agreed storage measurement.
+                </p>
+            </article>
+
+            <article class="commercial-card">
+                <h3>Handling Charges</h3>
+                <p>
+                    Inward, outward, loading, unloading, picking,
+                    packing and other contracted services.
+                </p>
+            </article>
+
+            <article class="commercial-card">
+                <h3>Customer-specific Rates</h3>
+                <p>
+                    Separate rate cards, minimum billing,
+                    free storage days and effective dates.
+                </p>
+            </article>
+
+            <article class="commercial-card">
+                <h3>Flexible Billing Cycles</h3>
+                <p>
+                    Daily, weekly, fortnightly or monthly billing
+                    based on the customer's contract.
+                </p>
+            </article>
+
+            <article class="commercial-card">
+                <h3>GST & Invoicing</h3>
+                <p>
+                    Contract-based invoice generation with applicable
+                    GST and charge descriptions.
+                </p>
+            </article>
+
+            <article class="commercial-card">
+                <h3>Credit & Payments</h3>
+                <p>
+                    Customer payment terms, collections,
+                    outstanding tracking and account statements.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- WHY STHIRUM -->
+<section class="section" id="why-us">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-kicker">WHY STHIRUM</span>
+            <h2>Built Around Your Business</h2>
+            <p>
+                Operational discipline, flexible commercial terms
+                and customer-focused warehouse management.
+            </p>
+        </div>
+
+        <div class="why-grid">
+
+            <article class="why-card">
+                <div class="why-icon">▦</div>
+                <h3>Organized Operations</h3>
+                <p>Defined processes for receiving, storing, tracking and dispatching goods.</p>
+            </article>
+
+            <article class="why-card">
+                <div class="why-icon">₹</div>
+                <h3>Flexible Contracts</h3>
+                <p>Commercial terms and billing models configured to individual customer needs.</p>
+            </article>
+
+            <article class="why-card">
+                <div class="why-icon">▣</div>
+                <h3>Inventory Visibility</h3>
+                <p>Structured pallet and location tracking to support stock visibility.</p>
+            </article>
+
+            <article class="why-card">
+                <div class="why-icon">▤</div>
+                <h3>Account Transparency</h3>
+                <p>Clear billing records, payment tracking and customer statements.</p>
+            </article>
+
+            <article class="why-card">
+                <div class="why-icon">♙</div>
+                <h3>Customer Support</h3>
+                <p>A dedicated team to coordinate warehouse activities and enquiries.</p>
+            </article>
+
+            <article class="why-card">
+                <div class="why-icon">↗</div>
+                <h3>Scalable Services</h3>
+                <p>Warehouse services designed to grow with your operational needs.</p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- TEAM -->
+{% if team %}
+<section class="section section-light" id="team">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-kicker">OUR TEAM</span>
+            <h2>Meet Our Team</h2>
+        </div>
+
+        <div class="people-grid">
+            {% for member in team %}
+            <article class="person-card">
+
+                {% if member.photo %}
+                    <img class="person-photo"
+                         src="{{ member.photo.url }}"
+                         alt="{{ member.name }}">
+                {% endif %}
+
+                <h3>{{ member.name }}</h3>
+                <small>{{ member.designation }}</small>
+                <p>{{ member.biography }}</p>
+
+            </article>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+<!-- TESTIMONIALS -->
+{% if testimonials %}
+<section class="section" id="testimonials">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-kicker">CLIENT FEEDBACK</span>
+            <h2>What Our Customers Say</h2>
+        </div>
+
+        <div class="people-grid">
+            {% for item in testimonials %}
+            <article class="testimonial-card">
+
+                <div class="quote">“</div>
+
+                <p>{{ item.feedback }}</p>
+
+                <h3>{{ item.customer_name }}</h3>
+
+                <small>
+                    {{ item.designation }}
+                    {% if item.company_name %}
+                        · {{ item.company_name }}
+                    {% endif %}
+                </small>
+
+            </article>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+<!-- BRANCHES -->
+{% if branches %}
+<section class="section section-light" id="branches">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-kicker">OUR NETWORK</span>
+            <h2>Connect With STHIRUM</h2>
+            <p>Find our warehouse and operational locations.</p>
+        </div>
+
+        <div class="branch-grid">
+
+            {% for branch in branches %}
+            <article class="branch-card">
+
+                <h3>{{ branch.name }}</h3>
+
+                <p>
+                    {{ branch.address }}<br>
+                    {{ branch.city }}, {{ branch.state }}
+                </p>
+
+                {% if branch.phone %}
+                    <p>Phone: {{ branch.phone }}</p>
+                {% endif %}
+
+                {% if branch.google_maps_url %}
+                    <a href="{{ branch.google_maps_url }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View Location →
+                    </a>
+                {% endif %}
+
+            </article>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CONTACT / ENQUIRY -->
+<section class="section contact-section" id="contact">
+    <div class="container contact-grid">
+
+        <div class="contact-info">
+
+            <span class="section-kicker" style="color:#ff9b65">
+                LET'S WORK TOGETHER
+            </span>
+
+            <h2>Looking for a Warehouse Partner?</h2>
+
+            <p>
+                Tell us about your storage, material handling or
+                logistics requirements. Our team will get in touch
+                with you to understand your business needs.
+            </p>
+
+            <div class="contact-item">
+                <strong>STHIRUM Warehouse & Logistics</strong><br>
+                Sy No 11/4, Kempegowda International Airport Back Gate,<br>
+                Chikkanahalli, B.K. Halli Post, Jala Hobli,<br>
+                Bandikodigehalli, Bengaluru – 562149.
+            </div>
+
+            <div class="contact-item">
+                <strong>Contact Our Team</strong><br>
+                Manjunath: 7090902081<br>
+                Rajshekar: 9845323233<br>
+                Siddaraju: +91 9620688470<br>
+                Umesh: +91 9945972280
+            </div>
+
+        </div>
+
+        <div class="contact-form">
+
+            <h3>Send an Enquiry</h3>
+
+            {% if form.non_field_errors %}
+                <div class="form-notice">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% if form %}
+            <form method="post" action="#contact">
+                {% csrf_token %}
+
+                <div class="form-grid">
+
+                    {% for field in form %}
+                    <div class="form-group
+                        {% if field.name == 'description' or field.name == 'message' %}
+                            full
+                        {% endif %}">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <small>{{ field.help_text }}</small>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <span class="field-error">{{ error }}</span>
+                        {% endfor %}
+
+                    </div>
+                    {% endfor %}
+
+                </div>
+
+                <button type="submit" class="btn btn-orange form-submit">
+                    Submit Enquiry →
+                </button>
+
+            </form>
+            {% else %}
+                <p>Contact our team using the contact details provided.</p>
+            {% endif %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* HERO SLIDER */
+    const slides = Array.from(document.querySelectorAll(".hero-slide"));
+    const dots = Array.from(document.querySelectorAll(".hero-dot"));
+
+    let currentSlide = 0;
+    let sliderTimer = null;
+
+    function showSlide(index) {
+        if (!slides.length) return;
+
+        currentSlide = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === currentSlide);
+        });
+
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === currentSlide);
+        });
+    }
+
+    function startSlider() {
+        if (slides.length < 2) return;
+
+        clearInterval(sliderTimer);
+
+        sliderTimer = setInterval(function () {
+            showSlide(currentSlide + 1);
+        }, 5500);
+    }
+
+    dots.forEach(function (dot, index) {
+        dot.addEventListener("click", function () {
+            showSlide(index);
+            startSlider();
+        });
+    });
+
+    startSlider();
+
+    /* PAUSE SLIDER WHEN TAB IS HIDDEN */
+    document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+            clearInterval(sliderTimer);
+        } else {
+            startSlider();
+        }
+    });
+
+});
+</script>
+{% endblock %}
